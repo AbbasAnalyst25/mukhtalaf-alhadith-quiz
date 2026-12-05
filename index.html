@@ -71,7 +71,7 @@ let Q,i,score,wrong;
 const $=id=>document.getElementById(id);
 function show(id){["welcome","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
 function begin(){
-  Q=tf.concat(mc.map(q=>{const idx=shuffle(q.opts.map((_,k)=>k));return {...q,opts:idx.map(k=>q.opts[k]),c:idx.indexOf(0)}}));
+  Q=shuffle(tf.concat(mc.map(q=>{const idx=shuffle(q.opts.map((_,k)=>k));return {...q,opts:idx.map(k=>q.opts[k]),c:idx.indexOf(0)}})));
   i=0;score=0;wrong=[];show("quiz");render();
 }
 function render(){
