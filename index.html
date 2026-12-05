@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار مختلف الحديث - المحاضرة الأولى</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",Tahoma,serif;background:#f4f1ea;color:#23312d;line-height:1.9;font-size:20px}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px}
+.card{background:#fffdf8;border:1px solid #ddd5c3;border-radius:16px;padding:28px 24px;box-shadow:0 4px 14px rgba(60,50,20,.08)}
+h1{color:#1f5c4d;margin:0 0 8px;font-size:34px}
+h2{color:#1f5c4d;margin:0 0 12px;font-size:24px}
+ul{padding-right:22px}
+.btn{display:block;width:100%;margin-top:14px;padding:14px 18px;border:2px solid #1f5c4d;border-radius:12px;background:#fff;color:#1f5c4d;font:inherit;font-size:20px;cursor:pointer;text-align:right}
+.btn:hover:not(:disabled){background:#e6f1ed}
+.primary{background:#1f5c4d;color:#fff;text-align:center;font-size:22px}
+.primary:hover{background:#17493d!important;color:#fff}
+.bar{height:10px;background:#e4ded0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:#c79a2b;width:0}
+.meta{color:#6b6657;font-size:17px;display:flex;justify-content:space-between}
+.q{font-size:23px;margin:10px 0 6px}
+.ok{background:#dff1e4!important;border-color:#2e8b57!important;color:#14532d!important}
+.no{background:#f8e0dd!important;border-color:#b3392b!important;color:#7a1d12!important}
+.fb{margin-top:14px;font-size:19px}
+.score{font-size:56px;color:#c79a2b;text-align:center;margin:6px 0}
+.row{padding:10px 0;border-top:1px solid #e7e0cf;font-size:18px}
+.tag{display:inline-block;padding:0 10px;border-radius:8px;font-size:15px;background:#e6f1ed;color:#1f5c4d}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="welcome" class="card">
+<h1>اختبار مختلف الحديث</h1>
+<p>المحاضرة الأولى</p>
+<p>هذه الأسئلة في موضوع <b>مختلف الحديث</b>، وهي مأخوذة من شرح المحاضرة الأولى فقط.</p>
+<ul>
+<li>عدد الأسئلة: <b>٥٠</b> سؤالاً</li>
+<li><b>٢٥</b> سؤال صح وخطأ</li>
+<li><b>٢٥</b> سؤال اختيار من متعدد</li>
+<li>يظهر السؤال واحداً بعد الآخر، وتظهر النتيجة النهائية في الآخر.</li>
+<li>لا يوجد تسجيل ولا دخول، ولا تُحفظ أي بيانات.</li>
+</ul>
+<button class="btn primary" id="start">لبدء الاختبار اضغط هنا</button>
+</div>
+
+<div id="quiz" class="card hide">
+<div class="meta"><span id="sec"></span><span id="cnt"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="q" id="qt"></div>
+<div id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="btn primary hide" id="next">التالي</button>
+</div>
+
+<div id="result" class="card hide">
+<h2>النتيجة النهائية</h2>
+<div class="score" id="score"></div>
+<p id="msg" style="text-align:center"></p>
+<div id="review"></div>
+<button class="btn primary" id="again">إعادة الاختبار</button>
+</div>
+</div>
+<script>
+const DATA={"tf": [["علم مختلف الحديث علم إسنادي متني، أي لا يستغني عن السند ولا عن المتن.", 1], ["علوم الإسناد تنظر في كلام النبي صلى الله عليه وسلم نفسه.", 0], ["الحديث التحليلي والموضوعي من علوم الإسناد.", 0], ["فقه الحديث من علوم المتن.", 1], ["حديثا ابن عباس وميمونة رضي الله عنهما في زواج النبي صلى الله عليه وسلم، الروايتان فيهما صحيحتان كما في المذكرة.", 1], ["إذا ثبتت إحدى الروايتين ووهنت الأخرى، رُجّحت الثابتة.", 1], ["كل اختلاف بين حديثين يلزم منه التضاد.", 0], ["ذكر المحاضر للاختلاف في اللغة ثلاثة معانٍ فقط.", 0], ["شاهد معنى النزاع والتناقض قوله تعالى: ﴿ولا يزالون مختلفين﴾.", 1], ["«الخلوف في فم الصائم» شاهد على معنى العصيان.", 0], ["قراءتا «غُلبت الروم» و«غَلبت الروم» مثال على اختلاف التضاد.", 1], ["«إنما الأعمال بالنيات» و«بالنية» مثال على اختلاف التضاد.", 0], ["في النسخ يُعمل بالحديث المتأخر ويُترك المتقدم.", 1], ["مثال النسخ في المذكرة هو الوضوء مما مست النار.", 1], ["فصّلت المذكرة «دلالة التابع» بمثال مفصل.", 0], ["الحديث المتشابه هو الذي يكون التشابه فيه في الحديث الواحد، لا بين حديثين.", 1], ["معاني «الاختصار» في الحديث كلها صحيحة، وتأخذ حكماً واحداً هو النهي عنها.", 1], ["قررت المذكرة أن البعير ينزل على يديه.", 0], ["وفق المذكرة، المنهي عنه هو البروك على الركبتين فقط، والبروك على اليدين جائز.", 1], ["قائل «من قرأ القرآن منكوساً فهو منكوس القلب» هو ابن عباس رضي الله عنهما.", 0], ["جمعت المذكرة في معنى التنكيس ستة أقوال.", 0], ["القول الرابع في التنكيس (مقطوع من سورة ثم يُعطف عليه بمقطوع سابق منها في الركعة) حكمه محرم.", 0], ["المتشابه الكلي هو الذي خفي معناه على الجميع.", 1], ["حقيقة الروح من أمثلة المتشابه الجزئي.", 0], ["الحروف المقطعة في أوائل السور من أمثلة المتشابه الجزئي في المذكرة.", 1]], "mc": [["ما المثال الذي افتُتح به الدرس؟", ["حديثا ابن عباس وميمونة في زواج النبي صلى الله عليه وسلم", "حديث «إنما الأعمال بالنيات»", "حديث النهي عن البروك", "حديث «يد الله ملأى»"]], ["ما غاية علم مختلف الحديث كما في المذكرة؟", ["دفع الاختلاف والإشكال بين الأحاديث", "جمع أسماء الرواة فقط", "ترتيب الأحاديث بحسب موضوعاتها", "إعراب ألفاظ الحديث"]], ["متى نحتاج إلى الإسناد في باب الروايتين المختلفتين؟", ["حين تكون إحدى الروايتين ضعيفة", "حين تكون الروايتان صحيحتين", "حين يتفق اللفظ", "لا نحتاج إليه أبداً"]], ["ما معنى «الخلوف» في الحديث؟", ["تغيّر رائحة الفم", "ما يجيء بعد الشيء", "النزاع بين اثنين", "مخالفة الأمر"]], ["أي الآيات شاهد على معنى العصيان؟", ["﴿وما أريد أن أخالفكم إلى ما أنهاكم عنه﴾", "﴿ولا يزالون مختلفين﴾", "﴿كل في فلك﴾", "﴿غُلبت الروم﴾"]], ["أي الأمثلة مثال على اختلاف التضاد؟", ["غُلبت الروم / غَلبت الروم", "بالنيات / بالنية", "توضؤوا مما مست النار", "يد الله ملأى"]], ["كم وجهاً لرفع الاختلاف ذكرت المذكرة؟", ["ثلاثة", "اثنان", "أربعة", "خمسة"]], ["أي الحديثين ناسخ في مثال الوضوء مما مست النار؟", ["«كان آخر الأمرين ألا نتوضأ مما مست النار»", "«توضؤوا مما مست النار»", "كلاهما ناسخ", "لا ناسخ فيهما"]], ["ما مثال «دلالة الفساد والعطب» في المذكرة؟", ["النهي عن الركعتين بعد العصر وفعلهما في حديث عائشة", "حديث ابن عباس وميمونة", "حديث النهي عن البروك", "حديث الغين"]], ["ما تعريف الحديث المتشابه في المذكرة؟", ["ما اختلف في معناه أو تُعُقّب معناه في الحديث الواحد", "ما اختلف فيه حديثان فقط", "ما ضعف إسناده", "ما نُسخ حكمه"]], ["أيّ مما يلي من معاني «الاختصار» المذكورة في المذكرة؟", ["وضع اليد على الخاصرة", "الإكثار من الكلام", "رفع اليدين عند التكبير", "الجهر بالقراءة"]], ["ما معنيا «البروك» في حديث «لا يبرك أحدكم كما يبرك البعير»؟", ["النزول على اليدين، والنزول على الركبتين", "الجلوس والقيام", "الركوع والسجود", "المشي والجري"]], ["بحسب تصحيح المذكرة، على أي شيء ينزل البعير؟", ["ركبتيه", "يديه فقط", "صدره", "جانبه"]], ["ما الأحكام الثلاثة الواردة في أقوال التنكيس؟", ["محرم، ومكروه، وجائز", "واجب، ومستحب، ومباح", "محرم وواجب ومباح", "مكروه ومستحب وواجب"]], ["كم عدد الأقوال المحرمة في التنكيس؟", ["ثلاثة", "واحد", "اثنان", "ستة"]], ["ما حكم القول الخامس (سورة مناظرة ثم سورة متقدمة عليها في ركعة واحدة)؟", ["جائز", "محرم", "مكروه", "واجب"]], ["على أي أساس يُقسَّم المتشابه إلى جزئي وكلي؟", ["مقدار خفاء المعنى", "كثرة الرواة", "قوة الإسناد", "طول المتن"]], ["أي الأمثلة من المتشابه الجزئي؟", ["الأحرف السبعة", "حقيقة ذات الله", "مفاتيح الغيب الخمسة", "تفاصيل الأقدار الشرعية"]], ["أي الأمثلة من المتشابه الكلي؟", ["مفاتيح الغيب الخمسة", "الحروف المقطعة", "كلمات السحر في المغرب", "الأحرف السبعة"]], ["في حديث «أخبرني عن الساعة»، إلى أي نوع يعود المتشابه؟", ["كلي", "جزئي", "جزئي وكلي", "لا يعدّ من المتشابه"]], ["كيف يكون حديث «يد الله ملأى» جزئياً وكلياً معاً؟", ["جزئي لمن فسّرها، وكلي لمن ترك تفسيرها", "جزئي دائماً", "كلي دائماً", "لأنه حديثان"]], ["من أول من ذكر التشابه في السنة كما في المذكرة؟", ["الإمام السيوطي في ألفيته", "ابن القيم", "ابن مسعود", "ابن عباس"]], ["ما علاقة الحديث المشكل بالمختلف والمتشابه؟", ["أعم منهما وأوسع في الدلالة", "أضيق منهما", "هو نفسهما", "لا علاقة بينهما"]], ["كم صورة للتعارض ذكرت المذكرة في الحديث المشكل؟", ["ست", "ثلاث", "أربع", "سبع"]], ["أي صور الحديث المشكل ذُكر عنوانها بلا مثال في المذكرة؟", ["حديث وعُرف", "حديث وحديث", "حديث ونقل", "حديث وأصل من أصول التشريع"]]]};
+const tf=DATA.tf.map(([t,a])=>({t,type:"tf",opts:["صح","خطأ"],c:a?0:1,sec:"صح وخطأ"}));
+const mc=DATA.mc.map(([t,o])=>({t,type:"mc",opts:o,c:0,sec:"اختيار من متعدد"}));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let Q,i,score,wrong;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+function begin(){
+  Q=tf.concat(mc.map(q=>{const idx=shuffle(q.opts.map((_,k)=>k));return {...q,opts:idx.map(k=>q.opts[k]),c:idx.indexOf(0)}}));
+  i=0;score=0;wrong=[];show("quiz");render();
+}
+function render(){
+  const q=Q[i];
+  $("sec").textContent=q.sec;
+  $("cnt").textContent="السؤال "+(i+1)+" من "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("qt").textContent=q.t;$("fb").textContent="";$("next").classList.add("hide");
+  $("opts").innerHTML="";
+  q.opts.forEach((o,k)=>{const b=document.createElement("button");b.className="btn";b.textContent=o;b.onclick=()=>answer(k);$("opts").appendChild(b)});
+}
+function answer(k){
+  const q=Q[i],bs=$("opts").children;
+  for(const b of bs)b.disabled=true;
+  bs[q.c].classList.add("ok");
+  if(k===q.c){score++;$("fb").textContent="إجابة صحيحة."}
+  else{bs[k].classList.add("no");$("fb").textContent="إجابة خاطئة. الصحيح: "+q.opts[q.c];wrong.push({q:q.t,a:q.opts[q.c],y:q.opts[k]})}
+  $("next").textContent=i===Q.length-1?"عرض النتيجة":"التالي";
+  $("next").classList.remove("hide");
+}
+$("next").onclick=()=>{i++;if(i<Q.length)render();else finish()};
+function finish(){
+  show("result");
+  $("score").textContent=score+" / "+Q.length;
+  const p=score/Q.length;
+  $("msg").textContent=p>=.9?"ممتاز، ما شاء الله.":p>=.7?"جيد جداً، راجع الأخطاء وستتقنها.":p>=.5?"مقبول، أعد قراءة الشرح ثم أعد الاختبار.":"تحتاج إلى مراجعة الشرح ثم المحاولة من جديد.";
+  const r=$("review");r.innerHTML="";
+  if(wrong.length){const h=document.createElement("h2");h.textContent="الأسئلة التي أخطأت فيها";r.appendChild(h);
+    wrong.forEach(w=>{const d=document.createElement("div");d.className="row";
+      const a=document.createElement("div");a.textContent=w.q;
+      const b=document.createElement("div");b.innerHTML='<span class="tag">الصحيح</span> ';b.append(w.a);
+      d.append(a,b);r.appendChild(d)})}
+}
+$("start").onclick=begin;$("again").onclick=begin;
+</script>
+</body>
+</html>
