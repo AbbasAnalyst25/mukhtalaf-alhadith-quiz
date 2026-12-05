@@ -95,7 +95,7 @@ function answer(k){
 $("next").onclick=()=>{i++;if(i<Q.length)render();else finish()};
 function finish(){
   show("result");
-  $("score").textContent=score+" / "+Q.length;
+  $("score").textContent=score+" من "+Q.length;
   const p=score/Q.length;
   $("msg").textContent=p>=.9?"ممتاز، ما شاء الله.":p>=.7?"جيد جداً، راجع الأخطاء وستتقنها.":p>=.5?"مقبول، أعد قراءة الشرح ثم أعد الاختبار.":"تحتاج إلى مراجعة الشرح ثم المحاولة من جديد.";
   const r=$("review");r.innerHTML="";
